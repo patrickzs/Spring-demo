@@ -1,7 +1,6 @@
 package com.jinpei.identity.controller;
 
-import com.jinpei.identity.dto.request.UserCreationRequest;
-import com.jinpei.identity.dto.request.UserUpdateRequest;
+import com.jinpei.identity.dto.request.ApiResponse;
 import com.jinpei.identity.dto.request.UserCreationRequest;
 import com.jinpei.identity.dto.request.UserUpdateRequest;
 import com.jinpei.identity.entity.User;
@@ -19,8 +18,12 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    User createUser(@RequestBody @Valid UserCreationRequest request) {
-        return userService.createUser(request);
+    ApiResponse<User> createUser(@RequestBody @Valid UserCreationRequest request) {
+        ApiResponse<User> response = new ApiResponse<>();
+
+        response.setResult(userService.createUser(request));
+
+        return response;
     }
 
     @GetMapping

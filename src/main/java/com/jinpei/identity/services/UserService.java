@@ -3,6 +3,8 @@ package com.jinpei.identity.services;
 import com.jinpei.identity.dto.request.UserCreationRequest;
 import com.jinpei.identity.dto.request.UserUpdateRequest;
 import com.jinpei.identity.entity.User;
+import com.jinpei.identity.exception.AppException;
+import com.jinpei.identity.exception.ErrorCode;
 import com.jinpei.identity.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,7 +21,7 @@ public class UserService {
         User user = new User();
 
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new RuntimeException("Username already exists");
+            throw new AppException(ErrorCode.USER_EXISTED);
         }
 
         user.setUsername(request.getUsername());

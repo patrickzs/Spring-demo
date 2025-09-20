@@ -7,10 +7,12 @@ import java.time.LocalDate;
 
 @Data
 public class UserCreationRequest {
-    @Size(min = 3, max = 50, message = "Username must be at least 3 characters")
+    @Size(min = 3, max = 50, message = "USERNAME_INVALID")
     private String username;
-    @Size(min = 8, max = 50, message = "Username must be at least 3 characters")
+
+    @Size(min = 8, max = 50, message = "INVALID_PASSWORD")
     private String password;
+
     private String firstName;
     private String lastName;
     private LocalDate dob;
