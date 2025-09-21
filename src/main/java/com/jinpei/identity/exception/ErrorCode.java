@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public enum ErrorCode {
     USER_EXISTED(1001,"User already exists"),
+    USER_NOT_EXISTED(1001,"User not exists"),
     INVALID_KEY(1002,"Invalid message key"),
     UNCATEGORIZED_EXCEPTION(9999,"Uncategorized Exception"),
     USERNAME_INVALID(1003,"Username must be at least 3 characters"),
