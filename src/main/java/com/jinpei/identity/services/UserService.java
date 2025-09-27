@@ -57,7 +57,7 @@ public class UserService {
         return userRepository.findAll().stream().map(user -> userMapper.toUserResponse(user)).toList();
     }
 
-    @PostAuthorize("returnObject.username= authentication.name")
+    @PostAuthorize("returnObject.username == authentication.name")
     public UserResponse getUsersById(String id) {
         log.info("In method get users by id ");
         return userMapper.toUserResponse(userRepository.findById(id)

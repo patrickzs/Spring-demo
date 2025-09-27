@@ -1,11 +1,17 @@
 package com.jinpei.identity.exception;
+
 import com.jinpei.identity.dto.request.ApiResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+
+
 @ControllerAdvice
+@Slf4j
 public class GlobalExceptioHandler {
     @ExceptionHandler(value = Exception.class)
     ResponseEntity<ApiResponse> handleRunTimeException(RuntimeException ex) {
@@ -35,7 +41,7 @@ public class GlobalExceptioHandler {
 
         try {
             errorCode = ErrorCode.valueOf(enumKey);
-        }catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
 
         }
         ApiResponse apiResponse = new ApiResponse();
@@ -46,6 +52,16 @@ public class GlobalExceptioHandler {
 
         return ResponseEntity.badRequest().body(apiResponse);
 
+    }
+
+    @ExceptionHandler(value = AccessDeniedException.class)
+    ResponseEntity<ApiResponse> handlingAccessDeniedException(AccessDeniedException ex) {
+        ErrorCode errorCode = ErrorCode.UNAUTHORIZED;
+
+        return ResponseEntity.status(errorCode.getHttpStatusCode()).body(ApiResponse.builder()
+                .code(errorCode.getCode())
+                .message(errorCode.getMessage())
+                .build());
     }
 
 
